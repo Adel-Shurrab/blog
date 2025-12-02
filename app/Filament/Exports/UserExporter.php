@@ -17,21 +17,21 @@ class UserExporter extends Exporter
     {
         return [
             ExportColumn::make('id')
-                ->label('ID'),
+                ->label('User ID'),
             ExportColumn::make('name')
-                ->label('Name'),
+                ->label('Full Name'),
             ExportColumn::make('email')
-                ->label('Email Address'),
-            ExportColumn::make('email_verified_at')
-                ->label('Email Verified At'),
+                ->label('Email Address')
+                ->formatStateUsing(fn($state) => strtolower($state)),
             ExportColumn::make('role')
-                ->label('Role'),
+                ->label('Role')
+                ->formatStateUsing(fn(string $state) => ucfirst($state)),
+            ExportColumn::make('email_verified_at')
+                ->label('Email Verified')
+                ->formatStateUsing(fn($state) => $state ? 'Yes' : 'No'),
             ExportColumn::make('created_at')
-                ->label('Created At'),
-            ExportColumn::make('updated_at')
-                ->label('Updated At'),
-            ExportColumn::make('deleted_at')
-                ->label('Deleted At'),
+                ->label('Join Date')
+                ->formatStateUsing(fn($state) => $state?->format('Y-m-d')),
         ];
     }
 
